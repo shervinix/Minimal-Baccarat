@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Baccarat Pro – Vegas 6 Banker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- React & Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Roboto", sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #101321, #020311);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 1440px;
+      margin: auto;
+    }
+
+    .app-wrapper.dark {
+      --bg: #020311;
+      --bg-soft: #10121f;
+      --bg-softer: #191c2a;
+      --accent: #5b8cff;
+      --accent-soft: rgba(91, 140, 255, 0.18);
+      --danger: #ff4d6a;
+      --success: #36d399;
+      --tie: #facc15;
+      --text-main: #f9fafb;
+      --text-soft: #9ca3af;
+      --border-subtle: #272a3a;
+      --shadow-soft: 0 30px 80px rgba(0, 0, 0, 0.85);
+      --chip-bg: #111827;
+      --chip-ring: #e5e7eb;
+    }
+
+    .app-wrapper.light {
+      --bg: #f3f4f6;
+      --bg-soft: #ffffff;
+      --bg-softer: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --danger: #b91c1c;
+      --success: #15803d;
+      --tie: #ca8a04;
+      --text-main: #0f172a;
+      --text-soft: #6b7280;
+      --border-subtle: #e5e7eb;
+      --shadow-soft: 0 22px 40px rgba(148, 163, 184, 0.65);
+      --chip-bg: #f9fafb;
+      --chip-ring: #9ca3af;
+    }
+
+    .app {
+      width: 100%;
+      min-height: calc(100vh - 16px);
+      background: radial-gradient(circle at top, var(--bg-softer), var(--bg));
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-block h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+    }
+
+    .title-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      padding: 6px 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-soft);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .theme-toggle span.icon {
+      font-size: 15px;
+    }
+
+    .balance-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      background: radial-gradient(circle at top, var(--bg-softer), var(--bg-soft));
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+    }
+
+    .balance-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .balance-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pl-value {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .pl-positive { color: var(--success); }
+    .pl-negative { color: var(--danger); }
+    .pl-neutral { color: var(--text-soft); }
+
+    .balance-sub {
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .shoe-progress-wrap {
+      margin-top: 4px;
+      margin-bottom: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .shoe-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .shoe-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .shoe-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #22c55e);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .top-menu-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .menu-btn {
+      border-radius: 999px;
+      padding: 4px 11px;
+      background: rgba(0,0,0,0.32);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255,255,255,0.04);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1.1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 1000px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-card {
+      background: radial-gradient(circle at 20% 0, var(--bg-softer), var(--bg-soft));
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .table-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 0, rgba(91, 140, 255, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(34, 197, 94, 0.16), transparent 60%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .table-card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .table-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-header-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+    }
+
+    .last-outcome-pill {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot.player { background: var(--success); }
+    .dot.banker { background: var(--danger); }
+    .dot.tie { background: var(--tie); }
+
+    .hands-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      min-height: 150px;
+    }
+
+    @media (max-width: 700px) {
+      .hands-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hand {
+      background: rgba(2,4,20,0.7);
+      border-radius: 16px;
+      padding: 10px 10px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.9);
+    }
+
+    .hand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .hand-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+    }
+
+    .hand-total {
+      font-size: 19px;
+      font-weight: 650;
+      color: var(--text-main);
+    }
+
+    .hand-cards {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-height: 54px;
+    }
+
+    .card {
+      width: 50px;
+      height: 70px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, #ffffff, #dfe2f5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 17px;
+      color: #111827;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      position: relative;
+      transform-origin: center;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card.slow-reveal {
+      animation: cardFlip 0.6s ease-out;
+    }
+
+    .card-suit {
+      position: absolute;
+      bottom: 5px;
+      right: 7px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    @keyframes cardFlip {
+      0% {
+        transform: rotateY(90deg) translateY(-6px) scale(1.05);
+        opacity: 0;
+      }
+      60% {
+        transform: rotateY(10deg) translateY(-2px) scale(1.04);
+        opacity: 1;
+      }
+      100% {
+        transform: rotateY(0deg) translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .bet-spots-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .bet-spot {
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px dashed rgba(255,255,255,0.3);
+      background: rgba(0,0,0,0.32);
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    .bet-spot.active {
+      border-style: solid;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(59,130,246,0.7);
+      background: radial-gradient(circle at 0 0, rgba(59,130,246,0.24), rgba(0,0,0,0.5));
+    }
+
+    .bet-spot-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+    }
+
+    .bet-spot-amount {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .bet-panel {
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 16px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    }
+
+    .bet-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bet-choices {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--text-soft);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+        transform 0.05s ease;
+    }
+
+    .chip-btn span {
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--accent), #8f7bff);
+      border-color: transparent;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .chip-btn.player { border-color: rgba(54, 211, 153, 0.5); }
+    .chip-btn.banker { border-color: rgba(255, 77, 106, 0.5); }
+    .chip-btn.tie { border-color: rgba(250, 204, 21, 0.5); }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bet-chip {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid var(--chip-ring);
+      position: relative;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.8);
+      overflow: hidden;
+      transition: transform 0.07s ease, box-shadow 0.07s ease;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #e5e7eb 55%, #d1d5db);
+    }
+
+    .bet-chip::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.8);
+    }
+
+    .bet-chip.blue::before {
+      border-color: #60a5fa;
+    }
+    .bet-chip.green::before {
+      border-color: #4ade80;
+    }
+    .bet-chip.red::before {
+      border-color: #f97373;
+    }
+    .bet-chip.purple::before {
+      border-color: #a855f7;
+    }
+    .bet-chip.orange::before {
+      border-color: #fb923c;
+    }
+
+    .bet-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 18px rgba(0,0,0,0.95);
+    }
+
+    .bet-chip:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 9px rgba(0,0,0,0.7);
+      cursor: grabbing;
+    }
+
+    .bet-chip-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .deal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #8f7bff);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+      transition: transform 0.05s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .primary-btn.secondary {
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--text-main);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .primary-btn.ghost {
+      background: transparent;
+      color: var(--text-soft);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .result-text {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .result-text strong { color: var(--text-main); }
+    .result-text .win { color: var(--success); }
+    .result-text .loss { color: var(--danger); }
+    .result-text .push { color: var(--tie); }
+
+    .fine-print {
+      font-size: 10px;
+      color: var(--text-soft);
+      opacity: 0.9;
+    }
+
+    .fine-print span {
+      color: var(--accent);
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .panel-card {
+      background: var(--bg-soft);
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      padding: 11px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.7);
+      min-height: 0;
+    }
+
+    .panel-header {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-main);
+    }
+
+    .history-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-outcome-tag {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      opacity: 0.9;
+    }
+
+    .history-outcome-tag.player {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .history-outcome-tag.banker {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .history-outcome-tag.tie {
+      border-color: var(--tie);
+      color: var(--tie);
+    }
+
+    .history-outcome-tag.free {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .history-meta {
+      color: var(--text-soft);
+      opacity: 0.9;
+    }
+
+    .history-delta.win { color: var(--success); }
+    .history-delta.loss { color: var(--danger); }
+    .history-delta.push { color: var(--tie); }
+
+    .bigroad-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 0 6px;
+    }
+
+    .bigroad-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 96px;
+    }
+
+    .bigroad-column {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .bigroad-cell {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--bg-softer);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .bigroad-circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border-width: 2px;
+      border-style: solid;
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .bigroad-circle.player { border-color: var(--success); }
+    .bigroad-circle.banker { border-color: var(--danger); }
+    .bigroad-circle.tieOnly { border-color: var(--tie); }
+
+    .bigroad-tie-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      font-size: 8px;
+      color: var(--tie);
+    }
+
+    .roads-row {
+      margin-top: 4px;
+      border-top: 1px solid rgba(148,163,184,0.25);
+      padding-top: 4px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .road-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .road-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+    }
+
+    .road-grid {
+      display: flex;
+      gap: 2px;
+      align-items: flex-start;
+      min-height: 38px;
+      overflow-x: hidden;
+    }
+
+    .road-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .road-cell {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: var(--bg-softer);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .road-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .road-dot.blue { background: #22c55e; }
+
+    .road-strike {
+      width: 9px;
+      height: 2px;
+      border-radius: 2px;
+      background: #ef4444;
+      transform: rotate(45deg);
+    }
+
+    .road-strike.blue {
+      background: #22c55e;
+    }
+
+    .winner-banner {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+    }
+
+    .winner-banner-text {
+      padding: 6px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: rgba(0,0,0,0.75);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ffffff;
+      animation: winner-pop 0.7s ease-out;
+    }
+
+    .winner-banner-text.player {
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.95);
+    }
+    .winner-banner-text.banker {
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.95);
+    }
+    .winner-banner-text.tie {
+      box-shadow: 0 0 22px rgba(234, 179, 8, 0.95);
+    }
+
+    @keyframes winner-pop {
+      0% {
+        transform: translateY(8px) scale(0.7);
+        opacity: 0;
+      }
+      60% {
+        transform: translateY(0) scale(1.08);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-overlay,
+    .bankrupt-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-card,
+    .bankrupt-card {
+      background: var(--bg-soft);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      padding: 18px 18px 14px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow-soft);
+      color: var(--text-main);
+    }
+
+    .bankrupt-card {
+      text-align: center;
+      max-width: 340px;
+    }
+
+    .modal-card h2,
+    .bankrupt-card h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p,
+    .bankrupt-card p {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .bankrupt-btn,
+    .modal-primary {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #8f7bff);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .bankrupt-btn.secondary {
+      background: transparent;
+      color: var(--text-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .modal-secondary,
+    .modal-tertiary {
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--text-soft);
+      padding: 6px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .modal-tertiary {
+      background: rgba(0,0,0,0.3);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.7);
+    }
+
+    .settings-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .settings-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-input-wrap input {
+      width: 130px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-softer);
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .settings-hint {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 600px) {
+      .app {
+        padding: 12px;
+        border-radius: 18px;
+      }
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root" class="app-wrapper dark"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const DEFAULT_INITIAL_BANKROLL = 1000;
+    const MIN_BET = 25;
+    const TABLE_MAX = 25000;
+    const MAX_BANKROLL = 100000;
+    const DECKS = 8;
+    const TOTAL_CARDS = 52 * DECKS;
+
+    const SUITS = ["♠", "♥", "♦", "♣"];
+    const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+
+    function cardValue(rank) {
+      if (rank === "A") return 1;
+      if (["10", "J", "Q", "K"].includes(rank)) return 0;
+      return parseInt(rank, 10);
+    }
+
+    function buildShuffledShoe(deckCount = DECKS) {
+      const cards = [];
+      for (let d = 0; d < deckCount; d++) {
+        for (const suit of SUITS) {
+          for (const rank of RANKS) {
+            cards.push({ rank, suit, value: cardValue(rank) });
+          }
+        }
+      }
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      return cards;
+    }
+
+    function newShoeWithBurn() {
+      let shoe = buildShuffledShoe();
+      if (shoe.length > 0) {
+        const burnCard = shoe.pop();
+        const burnCount = burnCard.value === 0 ? 10 : burnCard.value;
+        for (let i = 0; i < burnCount && shoe.length > 0; i++) {
+          shoe.pop();
+        }
+      }
+      return shoe;
+    }
+
+    function handTotal(cards) {
+      const sum = cards.reduce((acc, c) => acc + c.value, 0);
+      return sum % 10;
+    }
+
+    function simulateBaccaratRound(shoe) {
+      let workingShoe = [...shoe];
+
+      if (workingShoe.length < 40) {
+        workingShoe = newShoeWithBurn();
+      }
+
+      const takeCard = () => workingShoe.pop();
+
+      const initialPlayer = [takeCard(), takeCard()];
+      const initialBanker = [takeCard(), takeCard()];
+
+      let playerCards = [...initialPlayer];
+      let bankerCards = [...initialBanker];
+
+      let playerTotal = handTotal(playerCards);
+      let bankerTotal = handTotal(bankerCards);
+
+      const natural = playerTotal >= 8 || bankerTotal >= 8;
+      let playerThird = null;
+      let bankerThird = null;
+
+      if (!natural) {
+        if (playerTotal <= 5) {
+          playerThird = takeCard();
+          playerCards.push(playerThird);
+          playerTotal = handTotal(playerCards);
+        }
+
+        if (!playerThird) {
+          if (bankerTotal <= 5) {
+            bankerThird = takeCard();
+            bankerCards.push(bankerThird);
+            bankerTotal = handTotal(bankerCards);
+          }
+        } else {
+          const pt = playerThird.value;
+          if (bankerTotal <= 2) {
+            bankerThird = takeCard();
+            bankerCards.push(bankerThird);
+            bankerTotal = handTotal(bankerCards);
+          } else if (bankerTotal === 3 && pt !== 8) {
+            bankerThird = takeCard();
+            bankerCards.push(bankerThird);
+            bankerTotal = handTotal(bankerCards);
+          } else if (bankerTotal === 4 && pt >= 2 && pt <= 7) {
+            bankerThird = takeCard();
+            bankerCards.push(bankerThird);
+            bankerTotal = handTotal(bankerCards);
+          } else if (bankerTotal === 5 && pt >= 4 && pt <= 7) {
+            bankerThird = takeCard();
+            bankerCards.push(bankerThird);
+            bankerTotal = handTotal(bankerCards);
+          } else if (bankerTotal === 6 && (pt === 6 || pt === 7)) {
+            bankerThird = takeCard();
+            bankerCards.push(bankerThird);
+            bankerTotal = handTotal(bankerCards);
+          }
+        }
+      }
+
+      let outcome;
+      if (playerTotal > bankerTotal) outcome = "player";
+      else if (bankerTotal > playerTotal) outcome = "banker";
+      else outcome = "tie";
+
+      return {
+        shoe: workingShoe,
+        steps: {
+          initialPlayer,
+          initialBanker,
+          playerThird,
+          bankerThird,
+          finalPlayerCards: playerCards,
+          finalBankerCards: bankerCards,
+          natural,
+        },
+        result: {
+          playerTotal,
+          bankerTotal,
+          outcome,
+        },
+      };
+    }
+
+    function formatMoneyShort(val) {
+      return "$" + val.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    }
+
+    function totalBets(bets) {
+      return bets.player + bets.banker + bets.tie;
+    }
+
+    function buildBigRoadFromHistory(history) {
+      const outcomes = history.map((h) => h.outcome);
+      const columns = [];
+      let lastOutcomeNonTie = null;
+      let lastPos = null;
+
+      const ensureCell = (colIndex, rowIndex) => {
+        if (!columns[colIndex]) columns[colIndex] = [];
+        if (!columns[colIndex][rowIndex]) {
+          columns[colIndex][rowIndex] = { outcome: null, ties: 0 };
+        }
+        return columns[colIndex][rowIndex];
+      };
+
+      outcomes.forEach((outcome) => {
+        if (outcome === "tie") {
+          if (lastPos) {
+            const cell = ensureCell(lastPos.col, lastPos.row);
+            cell.ties = (cell.ties || 0) + 1;
+          } else {
+            const cell = ensureCell(0, 0);
+            cell.outcome = "tieOnly";
+            cell.ties = (cell.ties || 0) + 1;
+            lastPos = { col: 0, row: 0 };
+          }
+          return;
+        }
+
+        if (lastOutcomeNonTie === null) {
+          const cell = ensureCell(0, 0);
+          cell.outcome = outcome;
+          lastOutcomeNonTie = outcome;
+          lastPos = { col: 0, row: 0 };
+          return;
+        }
+
+        if (outcome === lastOutcomeNonTie) {
+          let col = lastPos.col;
+          let row = lastPos.row;
+          let nextRow = row + 1;
+
+          if (nextRow < 6 && !columns[col]?.[nextRow]) {
+            row = nextRow;
+          } else {
+            col = lastPos.col + 1;
+            row = 0;
+          }
+
+          const cell = ensureCell(col, row);
+          cell.outcome = outcome;
+          lastPos = { col, row };
+        } else {
+          const col = lastPos.col + 1;
+          const row = 0;
+          const cell = ensureCell(col, row);
+          cell.outcome = outcome;
+          lastOutcomeNonTie = outcome;
+          lastPos = { col, row };
+        }
+      });
+
+      columns.forEach((col, cIdx) => {
+        for (let r = 0; r < 6; r++) {
+          if (!columns[cIdx][r]) columns[cIdx][r] = null;
+        }
+      });
+
+      return columns;
+    }
+
+    function BigRoad({ history }) {
+      const columns = buildBigRoadFromHistory([...history].reverse());
+      return (
+        <div className="bigroad-wrap">
+          <div className="bigroad-grid">
+            {columns.length === 0 && (
+              <div
+                style={{
+                  fontSize: 11,
+                  color: "var(--text-soft)",
+                  padding: "4px 2px",
+                }}
+              >
+                No hands yet. Results will appear here.
+              </div>
+            )}
+            {columns.map((col, cIdx) => (
+              <div key={cIdx} className="bigroad-column">
+                {col.map((cell, rIdx) => {
+                  if (!cell) return <div key={rIdx} className="bigroad-cell" />;
+                  const outcome = cell.outcome;
+                  return (
+                    <div key={rIdx} className="bigroad-cell">
+                      {outcome && (
+                        <div
+                          className={
+                            "bigroad-circle " +
+                            (outcome === "player"
+                              ? "player"
+                              : outcome === "banker"
+                              ? "banker"
+                              : "tieOnly")
+                          }
+                        />
+                      )}
+                      {cell.ties > 0 && (
+                        <div className="bigroad-tie-dot">
+                          {cell.ties > 1 ? cell.ties : "•"}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function buildDerivedRoad(sequence, lookback) {
+      const colors = [];
+      for (let i = lookback; i < sequence.length; i++) {
+        const current = sequence[i];
+        const compare = sequence[i - lookback];
+        const color = current === compare ? "red" : "blue";
+        colors.push(color);
+      }
+
+      const cols = [];
+      let lastColor = null;
+      let lastPos = null;
+
+      const ensureCell = (colIndex, rowIndex) => {
+        if (!cols[colIndex]) cols[colIndex] = [];
+        if (!cols[colIndex][rowIndex]) cols[colIndex][rowIndex] = null;
+        return cols[colIndex][rowIndex];
+      };
+
+      colors.forEach((color) => {
+        if (lastColor === null) {
+          ensureCell(0, 0);
+          cols[0][0] = color;
+          lastColor = color;
+          lastPos = { col: 0, row: 0 };
+          return;
+        }
+
+        if (color === lastColor) {
+          let col = lastPos.col;
+          let row = lastPos.row;
+          const nextRow = row + 1;
+          if (nextRow < 6 && !cols[col]?.[nextRow]) {
+            row = nextRow;
+          } else {
+            col = lastPos.col + 1;
+            row = 0;
+          }
+          ensureCell(col, row);
+          cols[col][row] = color;
+          lastPos = { col, row };
+        } else {
+          const col = lastPos.col + 1;
+          const row = 0;
+          ensureCell(col, row);
+          cols[col][row] = color;
+          lastColor = color;
+          lastPos = { col, row };
+        }
+      });
+
+      cols.forEach((col, cIdx) => {
+        for (let r = 0; r < 6; r++) {
+          if (!cols[cIdx][r]) cols[cIdx][r] = null;
+        }
+      });
+
+      return cols;
+    }
+
+    function buildPigRoad(sequence) {
+      const colors = [];
+      let streak = 1;
+      for (let i = 1; i < sequence.length; i++) {
+        if (sequence[i] === sequence[i - 1]) {
+          streak++;
+        } else {
+          streak = 1;
+        }
+        if (streak >= 3) {
+          colors.push("red");
+        } else if (streak === 2) {
+          colors.push("blue");
+        } else {
+          colors.push(null);
+        }
+      }
+
+      const cols = [];
+      let lastColor = null;
+      let lastPos = null;
+
+      const ensureCell = (colIndex, rowIndex) => {
+        if (!cols[colIndex]) cols[colIndex] = [];
+        if (!cols[colIndex][rowIndex]) cols[colIndex][rowIndex] = null;
+        return cols[colIndex][rowIndex];
+      };
+
+      colors.forEach((color) => {
+        if (!color) {
+          return;
+        }
+        if (lastColor === null) {
+          ensureCell(0, 0);
+          cols[0][0] = color;
+          lastColor = color;
+          lastPos = { col: 0, row: 0 };
+          return;
+        }
+        if (color === lastColor) {
+          let col = lastPos.col;
+          let row = lastPos.row;
+          const nextRow = row + 1;
+          if (nextRow < 6 && !cols[col]?.[nextRow]) {
+            row = nextRow;
+          } else {
+            col = lastPos.col + 1;
+            row = 0;
+          }
+          ensureCell(col, row);
+          cols[col][row] = color;
+          lastPos = { col, row };
+        } else {
+          const col = lastPos.col + 1;
+          const row = 0;
+          ensureCell(col, row);
+          cols[col][row] = color;
+          lastColor = color;
+          lastPos = { col, row };
+        }
+      });
+
+      cols.forEach((col, cIdx) => {
+        for (let r = 0; r < 6; r++) {
+          if (!cols[cIdx][r]) cols[cIdx][r] = null;
+        }
+      });
+
+      return cols;
+    }
+
+    function DerivedRoad({ history }) {
+      const seq = [...history]
+        .reverse()
+        .map((h) => h.outcome)
+        .filter((o) => o === "player" || o === "banker");
+
+      const bigEye = buildDerivedRoad(seq, 1);
+      const smallRoad = buildDerivedRoad(seq, 2);
+      const cockroachRoad = buildDerivedRoad(seq, 3);
+      const pigRoad = buildPigRoad(seq);
+
+      const renderRoad = (cols, options = {}) => (
+        <div className="road-grid">
+          {cols.length === 0 ? (
+            <div
+              style={{
+                fontSize: 9,
+                color: "var(--text-soft)",
+                opacity: 0.9,
+              }}
+            >
+              –
+            </div>
+          ) : (
+            cols.map((col, cIdx) => (
+              <div key={cIdx} className="road-col">
+                {col.map((cell, rIdx) => (
+                  <div key={rIdx} className="road-cell">
+                    {cell && !options.strikeStyle && (
+                      <div
+                        className={
+                          "road-dot " + (cell === "blue" ? "blue" : "")
+                        }
+                      />
+                    )}
+                    {cell && options.strikeStyle && (
+                      <div
+                        className={
+                          "road-strike " + (cell === "blue" ? "blue" : "")
+                        }
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))
+          )}
+        </div>
+      );
+
+      return (
+        <div className="roads-row">
+          <div className="road-block">
+            <div className="road-label">Big Eye</div>
+            {renderRoad(bigEye)}
+          </div>
+          <div className="road-block">
+            <div className="road-label">Small</div>
+            {renderRoad(smallRoad)}
+          </div>
+          <div className="road-block">
+            <div className="road-label">Cockroach</div>
+            {renderRoad(cockroachRoad, { strikeStyle: true })}
+          </div>
+          <div className="road-block">
+            <div className="road-label">Pig</div>
+            {renderRoad(pigRoad)}
+          </div>
+        </div>
+      );
+    }
+
+    function BaccaratApp() {
+      const [theme, setTheme] = useState("dark");
+      const [shoe, setShoe] = useState(() => newShoeWithBurn());
+      const [initialBankroll, setInitialBankroll] = useState(DEFAULT_INITIAL_BANKROLL);
+      const [bankroll, setBankroll] = useState(DEFAULT_INITIAL_BANKROLL);
+
+      const [bets, setBets] = useState({ player: 0, banker: 0, tie: 0 });
+      const [lastBets, setLastBets] = useState(null);
+      const [activeSpot, setActiveSpot] = useState("banker");
+      const [selectedChip, setSelectedChip] = useState(25);
+
+      const [playerCards, setPlayerCards] = useState([]);
+      const [bankerCards, setBankerCards] = useState([]);
+      const [playerTotal, setPlayerTotal] = useState(null);
+      const [bankerTotal, setBankerTotal] = useState(null);
+
+      const [history, setHistory] = useState([]);
+      const [stats, setStats] = useState({
+        rounds: 0,
+        playerWins: 0,
+        bankerWins: 0,
+        ties: 0,
+        biggestWin: 0,
+        biggestLoss: 0,
+      });
+      const [lastOutcome, setLastOutcome] = useState(null);
+      const [announcement, setAnnouncement] = useState(null);
+      const [isDealing, setIsDealing] = useState(false);
+      const [isBankrupt, setIsBankrupt] = useState(false);
+      const [resultHTML, setResultHTML] = useState(
+        'Drag chips onto a bet spot, then hit <strong>DEAL</strong>.'
+      );
+      const [showRules, setShowRules] = useState(false);
+      const [showSettings, setShowSettings] = useState(false);
+      const [settingsBankrollInput, setSettingsBankrollInput] = useState(DEFAULT_INITIAL_BANKROLL);
+
+      const timeoutsRef = useRef([]);
+
+      const profitLoss = bankroll - initialBankroll;
+      const cardsLeft = shoe.length;
+      const shoePct = Math.max(
+        0,
+        Math.min(100, Math.round((cardsLeft / TOTAL_CARDS) * 100))
+      );
+
+      useEffect(() => {
+        document.getElementById("root").className = `app-wrapper ${theme}`;
+      }, [theme]);
+
+      useEffect(() => {
+        return () => {
+          timeoutsRef.current.forEach((id) => clearTimeout(id));
+        };
+      }, []);
+
+      function handleChipDragStart(e, value) {
+        e.dataTransfer.setData("text/plain", String(value));
+      }
+
+      function addBetToSpot(spot, chipValue) {
+        const val = Number(chipValue);
+        if (!Number.isFinite(val) || val <= 0) return;
+        setBets((prev) => {
+          const currentTotal = totalBets(prev);
+          const maxAllowed = Math.min(TABLE_MAX, bankroll);
+          const remaining = maxAllowed - currentTotal;
+          const addAmount = Math.min(val, Math.max(0, remaining));
+          if (addAmount <= 0) return prev;
+          return { ...prev, [spot]: prev[spot] + addAmount };
+        });
+      }
+
+      function handleDrop(spot, e) {
+        e.preventDefault();
+        const data = e.dataTransfer.getData("text/plain");
+        const val = parseInt(data, 10);
+        if (!Number.isFinite(val)) return;
+        addBetToSpot(spot, val);
+      }
+
+      function handleDragOver(e) {
+        e.preventDefault();
+      }
+
+      function handleChipClick(chip) {
+        setSelectedChip(chip);
+        if (activeSpot) {
+          addBetToSpot(activeSpot, chip);
+        }
+      }
+
+      function clearBets() {
+        setBets({ player: 0, banker: 0, tie: 0 });
+      }
+
+      function runHand({ free = false, forcedBets = null } = {}) {
+        if (isDealing || isBankrupt) return;
+
+        const useBets = forcedBets || bets;
+        const totalBet = free ? 0 : totalBets(useBets);
+
+        if (!free) {
+          if (totalBet < MIN_BET) {
+            setResultHTML(
+              `Minimum total bet is <strong>$${MIN_BET}</strong>. Drag chips onto Player, Banker or Tie.`
+            );
+            return;
+          }
+          if (totalBet > TABLE_MAX) {
+            setResultHTML(
+              `Maximum total table bet is <strong>$${TABLE_MAX}</strong>.`
+            );
+            return;
+          }
+          if (totalBet > bankroll) {
+            setResultHTML(
+              `Not enough bankroll to cover <strong>${formatMoneyShort(
+                totalBet
+              )}</strong>.`
+            );
+            return;
+          }
+        }
+
+        if (!free && totalBet > 0) {
+          setLastBets(useBets);
+        }
+
+        setIsDealing(true);
+        setAnnouncement(null);
+        timeoutsRef.current.forEach((id) => clearTimeout(id));
+        timeoutsRef.current = [];
+
+        const { shoe: newShoe, result, steps } = simulateBaccaratRound(shoe);
+        setShoe(newShoe);
+
+        setPlayerCards([]);
+        setBankerCards([]);
+        setPlayerTotal(null);
+        setBankerTotal(null);
+
+        const twoCardPlayerTotal = handTotal(steps.initialPlayer);
+        const twoCardBankerTotal = handTotal(steps.initialBanker);
+
+        const finalize = () => {
+          setPlayerCards(steps.finalPlayerCards);
+          setBankerCards(steps.finalBankerCards);
+          setPlayerTotal(result.playerTotal);
+          setBankerTotal(result.bankerTotal);
+
+          let delta = 0;
+          let messageParts = [];
+          const money = (v) => "$" + v.toFixed(2).replace(/\.00$/, "");
+
+          if (!free) {
+            if (useBets.player > 0) {
+              if (result.outcome === "player") {
+                const d = useBets.player;
+                delta += d;
+                messageParts.push(
+                  `Player bet wins <span class="win">${money(d)}</span>`
+                );
+              } else if (result.outcome === "tie") {
+                messageParts.push(`Player bet pushes on tie`);
+              } else {
+                const d = -useBets.player;
+                delta += d;
+                messageParts.push(
+                  `Player bet loses <span class="loss">${money(-d)}</span>`
+                );
+              }
+            }
+
+            if (useBets.banker > 0) {
+              if (result.outcome === "banker") {
+                if (result.bankerTotal === 6) {
+                  const d = useBets.banker * 0.5;
+                  delta += d;
+                  messageParts.push(
+                    `Banker bet wins on 6 for half payout <span class="win">${money(
+                      d
+                    )}</span>`
+                  );
+                } else {
+                  const d = useBets.banker;
+                  delta += d;
+                  messageParts.push(
+                    `Banker bet wins <span class="win">${money(d)}</span>`
+                  );
+                }
+              } else if (result.outcome === "tie") {
+                messageParts.push(`Banker bet pushes on tie`);
+              } else {
+                const d = -useBets.banker;
+                delta += d;
+                messageParts.push(
+                  `Banker bet loses <span class="loss">${money(-d)}</span>`
+                );
+              }
+            }
+
+            if (useBets.tie > 0) {
+              if (result.outcome === "tie") {
+                const d = useBets.tie * 8;
+                delta += d;
+                messageParts.push(
+                  `Tie bet hits for <span class="win">${money(d)}</span>`
+                );
+              } else {
+                const d = -useBets.tie;
+                delta += d;
+                messageParts.push(
+                  `Tie bet loses <span class="loss">${money(-d)}</span>`
+                );
+              }
+            }
+          }
+
+          let newBankroll = bankroll;
+          if (!free) {
+            newBankroll = bankroll + delta;
+            setBankroll(newBankroll);
+          }
+
+          setStats((prev) => {
+            const updated = { ...prev };
+            updated.rounds += 1;
+            if (result.outcome === "player") updated.playerWins += 1;
+            else if (result.outcome === "banker") updated.bankerWins += 1;
+            else updated.ties += 1;
+
+            if (!free && delta > 0 && delta > prev.biggestWin) {
+              updated.biggestWin = delta;
+            }
+            if (!free && delta < 0 && -delta > prev.biggestLoss) {
+              updated.biggestLoss = -delta;
+            }
+            return updated;
+          });
+
+          setHistory((prev) => {
+            const entry = {
+              round: stats.rounds + 1,
+              outcome: result.outcome,
+              bets: { ...useBets },
+              delta: free ? 0 : delta,
+              playerTotal: result.playerTotal,
+              bankerTotal: result.bankerTotal,
+              free,
+            };
+            const next = [entry, ...prev];
+            if (next.length > 100) next.pop();
+            return next;
+          });
+
+          setLastOutcome({
+            outcome: result.outcome,
+            round: stats.rounds + 1,
+          });
+
+          const headerText = free
+            ? `Free hand: ${result.outcome.toUpperCase()} ${result.playerTotal}–${result.bankerTotal}.`
+            : `${result.outcome.toUpperCase()} ${result.playerTotal}–${result.bankerTotal}.`;
+
+          let footer = "";
+          if (!free) {
+            if (delta > 0) {
+              footer = ` Net result: <span class="win">+${money(delta)}</span>`;
+            } else if (delta < 0) {
+              footer = ` Net result: <span class="loss">-${money(-delta)}</span>`;
+            } else {
+              footer = ` Net result: <span class="push">${money(0)}</span>`;
+            }
+          } else {
+            footer = ` <span class="push">No bets placed.</span>`;
+          }
+
+          setResultHTML(
+            headerText +
+              (messageParts.length ? " " + messageParts.join(" · ") : "") +
+              footer
+          );
+
+          setAnnouncement(result.outcome);
+
+          if (!free && newBankroll <= 0) {
+            setIsBankrupt(true);
+          }
+
+          if (!free) {
+            clearBets();
+          }
+
+          setIsDealing(false);
+        };
+
+        let delay = 0;
+        const schedule = (fn, ms) => {
+          delay += ms;
+          const id = setTimeout(fn, delay);
+          timeoutsRef.current.push(id);
+        };
+
+        schedule(() => {
+          setPlayerCards([steps.initialPlayer[0]]);
+        }, 500);
+
+        schedule(() => {
+          setBankerCards([steps.initialBanker[0]]);
+        }, 500);
+
+        schedule(() => {
+          setPlayerCards(steps.initialPlayer);
+        }, 500);
+
+        schedule(() => {
+          setBankerCards(steps.initialBanker);
+          setPlayerTotal(twoCardPlayerTotal);
+          setBankerTotal(twoCardBankerTotal);
+        }, 500);
+
+        if (!steps.natural) {
+          if (steps.playerThird) {
+            schedule(() => {
+              setPlayerCards(steps.finalPlayerCards.filter((_, i) => i < 3));
+              setPlayerTotal(handTotal(steps.finalPlayerCards));
+            }, 800);
+          }
+          if (steps.bankerThird) {
+            schedule(() => {
+              setBankerCards(steps.finalBankerCards.filter((_, i) => i < 3));
+              setBankerTotal(handTotal(steps.finalBankerCards));
+            }, 800);
+          }
+        }
+
+        schedule(() => {
+          finalize();
+        }, 800);
+      }
+
+      function restartWithCurrentInitial() {
+        setBankroll(initialBankroll);
+        setStats({
+          rounds: 0,
+          playerWins: 0,
+          bankerWins: 0,
+          ties: 0,
+          biggestWin: 0,
+          biggestLoss: 0,
+        });
+        setHistory([]);
+        setLastOutcome(null);
+        setPlayerCards([]);
+        setBankerCards([]);
+        setPlayerTotal(null);
+        setBankerTotal(null);
+        setResultHTML(
+          'Drag chips onto a bet spot, then hit <strong>DEAL</strong>.'
+        );
+        setAnnouncement(null);
+        setIsBankrupt(false);
+        setBets({ player: 0, banker: 0, tie: 0 });
+        setLastBets(null);
+        setShoe(newShoeWithBurn());
+      }
+
+      function reloadBankrollSameShoe() {
+        setBankroll(initialBankroll);
+        setIsBankrupt(false);
+        setBets({ player: 0, banker: 0, tie: 0 });
+        setResultHTML(
+          `Bankroll reloaded to <strong>${formatMoneyShort(
+            initialBankroll
+          )}</strong>. Same shoe, same roads.`
+        );
+      }
+
+      function handleSettingsApplyBankroll() {
+        const raw = parseInt(settingsBankrollInput, 10);
+        if (!Number.isFinite(raw)) return;
+        const clamped = Math.min(MAX_BANKROLL, Math.max(25, raw));
+        setInitialBankroll(clamped);
+        setBankroll(clamped);
+        setStats({
+          rounds: 0,
+          playerWins: 0,
+          bankerWins: 0,
+          ties: 0,
+          biggestWin: 0,
+          biggestLoss: 0,
+        });
+        setHistory([]);
+        setLastOutcome(null);
+        setPlayerCards([]);
+        setBankerCards([]);
+        setPlayerTotal(null);
+        setBankerTotal(null);
+        setResultHTML(
+          `Bankroll set to <strong>${formatMoneyShort(
+            clamped
+          )}</strong>. Drag chips to bet and DEAL.`
+        );
+        setAnnouncement(null);
+        setIsBankrupt(false);
+        setBets({ player: 0, banker: 0, tie: 0 });
+        setLastBets(null);
+        setShoe(newShoeWithBurn());
+        setShowSettings(false);
+      }
+
+      function handleRebetAndDeal() {
+        if (!lastBets) {
+          setResultHTML(
+            "No previous bet yet. Place a bet and DEAL first to unlock Rebet."
+          );
+          return;
+        }
+        const totalLast = totalBets(lastBets);
+        if (totalLast < MIN_BET) {
+          setResultHTML(
+            `Last bet total was below the minimum of $${MIN_BET}. Place a new bet.`
+          );
+          return;
+        }
+        if (totalLast > TABLE_MAX) {
+          setResultHTML(
+            `Last bet total exceeds table max of $${TABLE_MAX}. Place a smaller bet.`
+          );
+          return;
+        }
+        if (totalLast > bankroll) {
+          setResultHTML(
+            `Bankroll too low to rebet <strong>${formatMoneyShort(
+              totalLast
+            )}</strong>. Adjust your bets.`
+          );
+          return;
+        }
+        setBets(lastBets);
+        runHand({ free: false, forcedBets: lastBets });
+      }
+
+      const plClass =
+        profitLoss > 0
+          ? "pl-positive"
+          : profitLoss < 0
+          ? "pl-negative"
+          : "pl-neutral";
+
+      return (
+        <div className="app">
+          <header className="app-header">
+            <div className="title-block">
+              <h1>
+                Baccarat
+                <span className="pill">Vegas 6 Banker • 8-deck</span>
+              </h1>
+              <div className="title-sub">
+                Full shoe, Big Road + advanced roads, Vegas-style half payout on Banker 6.
+              </div>
+            </div>
+            <div className="header-right">
+              <button
+                className="theme-toggle"
+                onClick={() =>
+                  setTheme((prev) => (prev === "dark" ? "light" : "dark"))
+                }
+              >
+                <span className="icon">{theme === "dark" ? "🌙" : "☀️"}</span>
+                <span>{theme === "dark" ? "Dark" : "Light"} mode</span>
+              </button>
+              <div className="balance-block">
+                <div className="balance-label">Bankroll</div>
+                <div className="balance-value">
+                  {formatMoneyShort(Math.max(0, Math.round(bankroll)))}
+                </div>
+                <div className={`pl-value ${plClass}`}>
+                  {profitLoss > 0
+                    ? `P/L: +${formatMoneyShort(profitLoss)}`
+                    : profitLoss < 0
+                    ? `P/L: -${formatMoneyShort(-profitLoss)}`
+                    : "P/L: $0"}
+                </div>
+                <div className="balance-sub">
+                  Initial: {formatMoneyShort(initialBankroll)}
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <div className="shoe-progress-wrap">
+            <div className="shoe-progress-top">
+              <span>Cards left in shoe</span>
+              <span>
+                {cardsLeft} / {TOTAL_CARDS} ({shoePct}%)
+              </span>
+            </div>
+            <div className="shoe-bar">
+              <div
+                className="shoe-bar-fill"
+                style={{ width: `${shoePct}%` }}
+              ></div>
+            </div>
+          </div>
+
+          <div className="top-menu-row">
+            <button className="menu-btn" onClick={() => setShowRules(true)}>
+              📘 Rules
+            </button>
+            <button
+              className="menu-btn"
+              onClick={() => {
+                setSettingsBankrollInput(initialBankroll);
+                setShowSettings(true);
+              }}
+            >
+              ⚙️ Settings
+            </button>
+          </div>
+
+          <main className="layout">
+            <section className="table-card">
+              <div className="table-card-inner">
+                <div className="table-header-row">
+                  <div className="table-header-title">Table</div>
+                  <div
+                    className="last-outcome-pill"
+                    style={{ opacity: lastOutcome ? 1 : 0.45 }}
+                  >
+                    <span
+                      className={
+                        "dot " + (lastOutcome ? lastOutcome.outcome : "tie")
+                      }
+                    />
+                    <span>
+                      {lastOutcome
+                        ? `${lastOutcome.outcome.toUpperCase()} • R${
+                            lastOutcome.round
+                          }`
+                        : "No hands yet"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="hands-row">
+                  <div className="hand">
+                    <div className="hand-header">
+                      <div className="hand-label">Player</div>
+                      <div className="hand-total">
+                        {playerCards.length ? playerTotal : "–"}
+                      </div>
+                    </div>
+                    <div className="hand-cards">
+                      {playerCards.map((card, idx) => (
+                        <div
+                          key={idx}
+                          className="card slow-reveal"
+                        >
+                          <span>{card.rank}</span>
+                          <span className="card-suit">{card.suit}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="hand">
+                    <div className="hand-header">
+                      <div className="hand-label">Banker</div>
+                      <div className="hand-total">
+                        {bankerCards.length ? bankerTotal : "–"}
+                      </div>
+                    </div>
+                    <div className="hand-cards">
+                      {bankerCards.map((card, idx) => (
+                        <div
+                          key={idx}
+                          className="card slow-reveal"
+                        >
+                          <span>{card.rank}</span>
+                          <span className="card-suit">{card.suit}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bet-spots-row">
+                  <div
+                    className={
+                      "bet-spot " + (activeSpot === "player" ? "active" : "")
+                    }
+                    onClick={() => setActiveSpot("player")}
+                    onDragOver={handleDragOver}
+                    onDrop={(e) => handleDrop("player", e)}
+                  >
+                    <span className="bet-spot-label">Player bet</span>
+                    <span className="bet-spot-amount">
+                      {bets.player ? formatMoneyShort(bets.player) : "$0"}
+                    </span>
+                  </div>
+                  <div
+                    className={
+                      "bet-spot " + (activeSpot === "tie" ? "active" : "")
+                    }
+                    onClick={() => setActiveSpot("tie")}
+                    onDragOver={handleDragOver}
+                    onDrop={(e) => handleDrop("tie", e)}
+                  >
+                    <span className="bet-spot-label">Tie bet</span>
+                    <span className="bet-spot-amount">
+                      {bets.tie ? formatMoneyShort(bets.tie) : "$0"}
+                    </span>
+                  </div>
+                  <div
+                    className={
+                      "bet-spot " + (activeSpot === "banker" ? "active" : "")
+                    }
+                    onClick={() => setActiveSpot("banker")}
+                    onDragOver={handleDragOver}
+                    onDrop={(e) => handleDrop("banker", e)}
+                  >
+                    <span className="bet-spot-label">Banker bet</span>
+                    <span className="bet-spot-amount">
+                      {bets.banker ? formatMoneyShort(bets.banker) : "$0"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="bet-panel">
+                  <div className="bet-row">
+                    <div className="bet-choices">
+                      <button
+                        className={
+                          "chip-btn banker" +
+                          (activeSpot === "banker" ? " active" : "")
+                        }
+                        onClick={() => setActiveSpot("banker")}
+                      >
+                        BANKER
+                      </button>
+                      <button
+                        className={
+                          "chip-btn player" +
+                          (activeSpot === "player" ? " active" : "")
+                        }
+                        onClick={() => setActiveSpot("player")}
+                      >
+                        PLAYER
+                      </button>
+                      <button
+                        className={
+                          "chip-btn tie" +
+                          (activeSpot === "tie" ? " active" : "")
+                        }
+                        onClick={() => setActiveSpot("tie")}
+                      >
+                        TIE
+                      </button>
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: "var(--text-soft)",
+                        textAlign: "right",
+                      }}
+                    >
+                      Min ${MIN_BET} · Table Max ${TABLE_MAX}
+                      <br />
+                      Total bet:{" "}
+                      <strong>{formatMoneyShort(totalBets(bets))}</strong>
+                    </div>
+                  </div>
+
+                  <div className="bet-row">
+                    <div className="chip-row">
+                      {[25, 100, 500, 1000, 5000, 10000].map((chip, idx) => {
+                        const colorClass =
+                          idx === 0
+                            ? "blue"
+                            : idx === 1
+                            ? "green"
+                            : idx === 2
+                            ? "red"
+                            : idx === 3
+                            ? "purple"
+                            : "orange";
+                        return (
+                          <button
+                            key={chip}
+                            className={
+                              "bet-chip " +
+                              colorClass +
+                              (selectedChip === chip ? " selected" : "")
+                            }
+                            draggable
+                            onDragStart={(e) => handleChipDragStart(e, chip)}
+                            onClick={() => handleChipClick(chip)}
+                          >
+                            <span className="bet-chip-label">
+                              {chip >= 1000
+                                ? chip === 1000
+                                  ? "1k"
+                                  : chip / 1000 + "k"
+                                : chip}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <button
+                      className="primary-btn secondary"
+                      onClick={clearBets}
+                      disabled={isDealing}
+                    >
+                      Clear bets
+                    </button>
+                  </div>
+
+                  <div className="deal-row">
+                    <div className="button-group">
+                      <button
+                        className="primary-btn"
+                        disabled={isDealing || isBankrupt}
+                        onClick={() => runHand({ free: false })}
+                      >
+                        DEAL
+                      </button>
+                      <button
+                        className="primary-btn secondary"
+                        disabled={isDealing || isBankrupt}
+                        onClick={() => runHand({ free: true })}
+                      >
+                        FREE HAND
+                      </button>
+                      <button
+                        className="primary-btn ghost"
+                        disabled={isDealing || isBankrupt}
+                        onClick={handleRebetAndDeal}
+                      >
+                        REBET &amp; DEAL
+                      </button>
+                    </div>
+                    <div
+                      className="result-text"
+                      dangerouslySetInnerHTML={{ __html: resultHTML }}
+                    />
+                  </div>
+
+                  <div className="fine-print">
+                    Banker wins with a final total of <span>6</span> pay{" "}
+                    <span>0.5:1</span> (half your bet) instead of standard 5% commission.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="side-panel">
+              <div className="panel-card">
+                <div className="panel-header">
+                  <span>Scoreboard</span>
+                  <span style={{ fontSize: 11, color: "var(--text-soft)" }}>
+                    Big Road & derived roads
+                  </span>
+                </div>
+                <BigRoad history={history} />
+                <DerivedRoad history={history} />
+              </div>
+
+              <div className="panel-card">
+                <div className="panel-header">
+                  <span>Last hands</span>
+                  <span style={{ fontSize: 11, color: "var(--text-soft)" }}>
+                    Newest on top
+                  </span>
+                </div>
+                <div className="history-list">
+                  {history.length === 0 ? (
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: "var(--text-soft)",
+                        opacity: 0.9,
+                      }}
+                    >
+                      No hands yet. Your recent results will show here.
+                    </div>
+                  ) : (
+                    history.map((h, idx) => {
+                      const outcomeTag = h.outcome.toUpperCase();
+                      const totalBet = totalBets(
+                        h.bets || { player: 0, banker: 0, tie: 0 }
+                      );
+                      const delta = h.delta;
+                      let deltaClass = "push";
+                      let deltaText = "$0";
+                      if (delta > 0) {
+                        deltaClass = "win";
+                        deltaText = "+" + formatMoneyShort(delta);
+                      } else if (delta < 0) {
+                        deltaClass = "loss";
+                        deltaText = "-" + formatMoneyShort(-delta);
+                      }
+
+                      return (
+                        <div key={idx} className="history-item">
+                          <div className="history-main">
+                            <div className={"dot " + h.outcome} />
+                            <div
+                              className={
+                                "history-outcome-tag " +
+                                (h.free ? "free" : h.outcome)
+                              }
+                            >
+                              {h.free ? "FREE" : outcomeTag}
+                            </div>
+                            <div className="history-meta">
+                              R{h.round} • Bet{" "}
+                              {h.free
+                                ? "FREE"
+                                : formatMoneyShort(totalBet)}{" "}
+                              • {h.playerTotal}-{h.bankerTotal}
+                            </div>
+                          </div>
+                          <div className={"history-delta " + deltaClass}>
+                            {deltaText}
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </section>
+          </main>
+
+          {announcement && (
+            <div className="winner-banner">
+              <div className={`winner-banner-text ${announcement}`}>
+                {announcement.toUpperCase()} WINS
+              </div>
+            </div>
+          )}
+
+          {showRules && (
+            <div className="modal-overlay">
+              <div className="modal-card">
+                <h2>Game rules</h2>
+                <p>
+                  This is standard punto banco baccarat with an 8-deck shoe and a Vegas-style Banker 6 rule.
+                  The goal is to bet on the hand that finishes closest to 9.
+                </p>
+                <ul
+                  style={{
+                    fontSize: 13,
+                    color: "var(--text-soft)",
+                    marginLeft: 18,
+                    marginBottom: 6,
+                  }}
+                >
+                  <li>Aces are 1, 10/J/Q/K are 0, other cards are face value.</li>
+                  <li>Only the last digit of the sum counts (e.g., 14 → 4).</li>
+                  <li>Two cards are dealt to Player and Banker.</li>
+                  <li>Totals of 8 or 9 are &quot;naturals&quot; and end the hand.</li>
+                  <li>Player draws a third card on 0–5, stands on 6–7.</li>
+                  <li>Banker drawing depends on its total and Player&apos;s third card.</li>
+                  <li>Player and Banker bets pay 1:1. Tie pays 8:1.</li>
+                  <li>
+                    Special rule: Banker wins on a final total of 6 pay half (0.5:1) instead of a 5% commission.
+                  </li>
+                  <li>Ties push Player and Banker bets.</li>
+                </ul>
+                <p style={{ fontSize: 12, color: "var(--text-soft)" }}>
+                  <strong>Roads:</strong> Big Road and the derived roads (Big Eye, Small, Cockroach, Pig)
+                  are pattern trackers based on previous non-tie results. This implementation approximates
+                  common casino behaviour and is intended for practice only.
+                </p>
+                <div className="modal-footer">
+                  <button
+                    className="modal-secondary"
+                    onClick={() => setShowRules(false)}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {showSettings && (
+            <div className="modal-overlay">
+              <div className="modal-card">
+                <h2>Settings</h2>
+                <div className="settings-row">
+                  <span>Reset shoe</span>
+                  <button
+                    className="modal-secondary"
+                    onClick={() => {
+                      setShoe(newShoeWithBurn());
+                      setShowSettings(false);
+                    }}
+                  >
+                    New 8-deck shoe (keep bankroll & stats)
+                  </button>
+                </div>
+                <div className="settings-row">
+                  <span>Reset game with custom bankroll</span>
+                  <div className="settings-input-wrap">
+                    <input
+                      type="number"
+                      min={25}
+                      max={MAX_BANKROLL}
+                      value={settingsBankrollInput}
+                      onChange={(e) => setSettingsBankrollInput(e.target.value)}
+                    />
+                    <span style={{ fontSize: 12 }}>USD</span>
+                  </div>
+                  <div className="settings-hint">
+                    Allowed range: $25 – ${MAX_BANKROLL.toLocaleString()}. This becomes your new starting bankroll.
+                  </div>
+                </div>
+                <div className="modal-footer">
+                  <button
+                    className="modal-secondary"
+                    onClick={() => setShowSettings(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    className="modal-tertiary"
+                    onClick={restartWithCurrentInitial}
+                  >
+                    Restart (same bankroll)
+                  </button>
+                  <button
+                    className="modal-primary"
+                    onClick={handleSettingsApplyBankroll}
+                  >
+                    Apply bankroll & restart
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isBankrupt && (
+            <div className="bankrupt-overlay">
+              <div className="bankrupt-card">
+                <h2>Bankroll Depleted</h2>
+                <p>
+                  You&apos;ve hit zero. Reload your bankroll to keep the same shoe, or restart everything with a fresh shoe.
+                </p>
+                <button
+                  className="bankrupt-btn secondary"
+                  onClick={reloadBankrollSameShoe}
+                >
+                  Reload bankroll (same shoe)
+                </button>
+                <button
+                  className="bankrupt-btn"
+                  onClick={restartWithCurrentInitial}
+                >
+                  New bankroll &amp; new shoe
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<BaccaratApp />);
+  </script>
+</body>
+</html>
